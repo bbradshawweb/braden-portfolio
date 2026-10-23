@@ -42,12 +42,9 @@
             {
               "@type": "CollegeOrUniversity",
               "name": "Brigham Young University"
-            },
-            {
-              "@type": "CollegeOrUniversity",
-              "name": "University of Utah"
             }
           ],
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Utah" },
           "knowsAbout": [
             "Revenue Operations",
             "Data Science",
@@ -57,7 +54,9 @@
             "Attribution Modeling",
             "Behavioral Research",
             "Research Automation",
-            "Interview Analysis"
+            "Interview Analysis",
+            "Lifecycle Experimentation",
+            "A/B Testing"
           ]
         },
         {
@@ -98,6 +97,15 @@
 
     html {
       scroll-behavior: smooth;
+    }
+
+    section[id], #ask-ai {
+      scroll-margin-top: 7rem;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
     }
 
     body {
@@ -414,6 +422,7 @@
       display: flex;
       justify-content: space-between;
       padding: 1rem;
+      flex-shrink: 0;
     }
 
     .chat-title {
@@ -476,6 +485,7 @@
       background: linear-gradient(180deg, #f7fbff, white);
       border-bottom: 1px solid var(--line);
       padding: 1rem;
+      flex-shrink: 0;
     }
 
     .prompt-panel p {
@@ -709,6 +719,7 @@
       line-height: 1.55;
       margin: 0;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     .message p.is-revealing {
@@ -746,6 +757,7 @@
       display: flex;
       gap: 0.55rem;
       padding: 0.85rem;
+      flex-shrink: 0;
     }
 
     .chat-form input {
@@ -889,6 +901,16 @@
 
     .work-media.work-media-tall {
       height: 250px;
+    }
+
+    .work-media.lifecycle-preview {
+      background: #13181d;
+      padding: 1rem;
+    }
+
+    .work-media.lifecycle-preview img {
+      height: auto;
+      object-fit: contain;
     }
 
     .work-media.work-media-grid {
@@ -1362,6 +1384,8 @@
       font-size: 0.9rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .dialog-close {
@@ -1372,6 +1396,7 @@
       font-weight: 900;
       height: 2rem;
       width: 2rem;
+      flex-shrink: 0;
     }
 
     .dialog-body {
@@ -1413,6 +1438,7 @@
       flex-wrap: wrap;
       gap: 0.55rem;
       justify-content: flex-end;
+      flex-shrink: 0;
     }
 
     .image-dialog-actions .button {
@@ -1542,7 +1568,7 @@
     .case-image-grid img {
       height: 100%;
       margin: 0;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .case-actions {
@@ -1749,6 +1775,7 @@
 
       .chat-card {
         height: min(620px, 78vh);
+        min-height: 36rem;
       }
 
       .contact-grid-form {
@@ -1786,6 +1813,29 @@
         align-items: flex-start;
         flex-direction: column;
         gap: 0.35rem;
+      }
+
+      .image-dialog-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .image-dialog-actions {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .image-dialog-actions .button {
+        width: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -1848,10 +1898,10 @@
               <button class="prompt-chip" type="button" data-prompt="What tools do you use?">Tools and stack</button>
             </div>
           </div>
-          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <div id="chat-log" class="chat-log" role="log" aria-label="Resume conversation" aria-live="polite" tabindex="0"></div>
           <form id="chat-form" class="chat-form">
             <label class="sr-only" for="user-input">Ask a question about my resume</label>
-            <input id="user-input" name="message" type="text" autocomplete="off" placeholder="Ask my resume about RevOps, analytics, automation, or research">
+            <input id="user-input" name="message" type="text" maxlength="1400" autocomplete="off" placeholder="Ask my resume about RevOps, analytics, automation, or research">
             <button class="button button-primary" type="submit">Send</button>
           </form>
         </aside>
@@ -1867,11 +1917,11 @@
         <div class="impact-grid" aria-label="Selected impact metrics">
           <div class="impact-card">
             <strong>40%</strong>
-            <span>higher revenue lead efficiency through routing, handoffs, and calendar logistics</span>
+            <span>higher daily sale opportunity capacity through routing, handoffs, and calendar logistics</span>
           </div>
           <div class="impact-card">
             <strong>20%</strong>
-            <span>team efficiency lift from rep monitoring, coaching, and workflow design</span>
+            <span>revenue increase through smarter routing and sales capacity planning</span>
           </div>
           <div class="impact-card">
             <strong>15+</strong>
@@ -1893,7 +1943,7 @@
             <h2>Systems that make revenue teams run better.</h2>
           </div>
           <p>
-            These deep dives focus on the operating layer behind the metrics: Salesforce tooling, predictive models, routing logic, manager visibility, marketing quality analysis, and behavioral feedback loops.
+            These deep dives focus on the operating layer behind the metrics: Salesforce tooling, lifecycle experiments, predictive models, routing logic, manager visibility, and behavioral feedback loops.
           </p>
         </div>
 
@@ -1984,6 +2034,32 @@
               <div class="work-visual-grid single-preview">
                 <img src="project-assets/featured-projects/selective/pricing-analysis-public.png" alt="Preview of pricing analysis chart">
               </div>
+            </div>
+          </article>
+
+          <article class="work-card flagship-card">
+            <div class="work-body">
+              <div class="tag-row">
+                <span class="tag">Flagship 04</span>
+                <span class="tag">Experimentation</span>
+                <span class="tag">Salesforce</span>
+                <span class="tag">Custom MCP</span>
+              </div>
+              <h3>Lifecycle Experimentation + Daily Intelligence</h3>
+              <p>I built an A/B testing system that takes a funnel copy change from idea to measurement: Salesforce experiment setup, variant splitting, organization-specific KPIs, significance notifications, and daily trend reports with AI-written findings.</p>
+              <div class="work-metrics">
+                <div class="work-metric"><strong>A/B tests</strong><span>custom objects for isolating changes against key KPIs</span></div>
+                <div class="work-metric"><strong>Daily</strong><span>tables, charts, findings, and trends to watch</span></div>
+                <div class="work-metric"><strong>MCP</strong><span>predefined metrics connected to automated analysis</span></div>
+              </div>
+              <div class="work-outcome">A repeatable path from lifecycle ideas to evidence and decisions</div>
+              <div class="card-actions">
+                <button class="card-action" type="button" data-project="lifecycle-experimentation">Open case study &rarr;</button>
+                <button class="card-action card-action-secondary" type="button" data-project-prompt="lifecycle-experimentation" data-prompt="How did you build your lifecycle A/B testing infrastructure, custom MCP, and daily reporting?">Ask my resume about experiments</button>
+              </div>
+            </div>
+            <div class="work-media lifecycle-preview">
+              <img src="project-assets/featured-projects/lifecycle/lifecycle-trends.png" alt="Daily lifecycle experiment trend charts comparing a control group with two variants across funnel milestones" width="1173" height="642" loading="lazy" decoding="async">
             </div>
           </article>
 
@@ -2208,7 +2284,7 @@
         </div>
       </div>
       <div class="image-dialog-body">
-        <img id="image-dialog-image" src="" alt="">
+        <img id="image-dialog-image" alt="">
       </div>
     </div>
   </dialog>
@@ -2370,7 +2446,7 @@
         </section>
         <section class="case-section">
           <h3>Event Optimization</h3>
-          <p>For a new event, I set up UTMs and connected inbound traffic and leads to the model. The new event measured 14% more effective than the existing model, supporting a strict 14% revenue lift with universal adoption.</p>
+          <p>For a new event, I set up UTMs and connected inbound traffic and leads to the model. The new event measured 14% more effective than the existing model, informing the case for broader adoption. The corresponding revenue lift was a projection rather than a measured rollout result.</p>
         </section>
         <section class="case-section">
           <h3>Pricing and CPA</h3>
@@ -2439,6 +2515,31 @@
       </div>
     </article>
 
+    <article class="case-study" data-project-template="lifecycle-experimentation" data-dialog-title="Lifecycle Experimentation">
+      <h2>Lifecycle Experimentation + Daily Intelligence</h2>
+      <p class="case-summary">I built a custom experimentation system inside Salesforce so teams could test lifecycle ideas against the metrics that matter to the organization. A custom MCP pulls predefined metrics into daily tables and graphics, with AI producing key findings and trends to watch.</p>
+      <div class="case-tools">
+        <span class="tag">A/B testing</span><span class="tag">Salesforce custom objects</span><span class="tag">Variant splitting</span><span class="tag">Custom MCP</span><span class="tag">Daily reporting</span><span class="tag">AI analysis</span>
+      </div>
+      <div class="case-metrics">
+        <div class="case-metric"><strong>Idea to test</strong><span>funnel copy changes measured against selected KPIs</span></div>
+        <div class="case-metric"><strong>Daily intelligence</strong><span>repeatable tables, graphics, findings, and watch points</span></div>
+        <div class="case-metric"><strong>Result alerts</strong><span>notifications when tests reach significance</span></div>
+      </div>
+      <img src="project-assets/featured-projects/lifecycle/lifecycle-trends.png" alt="Control and variant trend charts showing lifecycle progress by days since assignment" width="1173" height="642" loading="lazy" decoding="async">
+      <div class="case-sections">
+        <section class="case-section"><h3>The Problem</h3><p>A lifecycle copy change needs more than a before-and-after comparison. Teams need consistent test setup, variant handling, and a clear view of how customers progress through the funnel over time.</p></section>
+        <section class="case-section"><h3>Salesforce Test Infrastructure</h3><p>I constructed the experiment assets and custom objects in Salesforce to isolate test effects on selected organization-specific KPIs. Teams can bring an idea, make a funnel copy change, and use the system to split variants and handle the resulting data.</p></section>
+        <section class="case-section"><h3>Custom MCP Reporting</h3><p>I built a custom MCP that pulls predefined metrics and assembles the tables and graphics for each daily update. That creates a repeatable reporting layer across active experiments.</p></section>
+        <section class="case-section"><h3>AI Findings</h3><p>AI turns the daily update into key findings and trends to watch. The measured tables and charts remain available alongside the interpretation so the underlying evidence is visible.</p></section>
+        <section class="case-section"><h3>Lifecycle Measurement</h3><p>The reports compare control and variants across replies, app downloads, kit milestones, reports, walkthroughs, purchases, and revenue per account, with metric-specific windows and observed follow-up time.</p></section>
+        <section class="case-section"><h3>Decision Support</h3><p>The system notifies the team when results reach significance. Daily trend views also show how the evidence develops, helping teams separate an early response signal from longer-term downstream outcomes.</p></section>
+      </div>
+      <img src="project-assets/featured-projects/lifecycle/experiment-standings.png" alt="Experiment standings table with control and variant rates, eligibility, observation windows, and differences across lifecycle KPIs" width="1180" height="843" loading="lazy" decoding="async">
+      <p class="case-note">These previews show an experiment in progress. Early reply differences and incomplete observation windows do not establish a final purchase or revenue lift.</p>
+      <div class="case-actions"><button class="button button-primary" type="button" data-project-prompt="lifecycle-experimentation" data-prompt="Walk me through your lifecycle experimentation system from Salesforce setup and variant splitting to MCP reporting and AI findings.">Ask my resume about lifecycle experiments</button></div>
+    </article>
+
     <article class="case-study" data-project-template="academic-research" data-dialog-title="Academic Research">
       <h2>Academic &amp; Behavioral Research</h2>
       <p class="case-summary">
@@ -2494,6 +2595,8 @@
     const CONTEXT_TIMEOUT_MS = 10000;
     const CONTACT_TIMEOUT_MS = 15000;
     const conversationHistory = [];
+    let chatBusy = false;
+    let contactBusy = false;
     const FEATURED_PROJECTS = {
       "salesforce-workcenter": {
         title: "Salesforce Workcenter + Rep Enablement System",
@@ -2523,6 +2626,13 @@
         tools: ["predictive modeling", "Salesforce routing", "capacity planning", "calendar systems", "lead throttling"],
         details: "Built a lead probability model and operational throttle so leads could be released intelligently based on capacity and predicted booking rates."
       },
+      "lifecycle-experimentation": {
+        title: "Lifecycle Experimentation + Daily Intelligence",
+        summary: "Custom Salesforce A/B testing infrastructure for lifecycle copy changes, variant splitting, organization-specific KPIs, significance notifications, and daily trend reports.",
+        metrics: ["daily full trend reports", "control and two variants in the example report", "metric-specific observation windows"],
+        tools: ["Salesforce custom objects", "A/B testing", "custom MCP", "AI-written findings", "KPI reporting"],
+        details: "Built the Salesforce experiment assets and a custom MCP that pulls predefined metrics to form daily tables and graphics. AI adds key findings and trends to watch. The system splits variants, handles test data, and notifies when results reach significance. The shared screenshots show interim results, not a proven final conversion or revenue lift."
+      },
       "academic-research": {
         title: "Academic & Behavioral Research",
         summary: "Research background across biometric data, wearable devices, loneliness, social connection and diverse scales, language toxicity, network ties, and behavioral analysis, often linking combinations of these to find and explore new outcomes.",
@@ -2533,8 +2643,8 @@
     };
     let siteContext = {
       positioning: "Data Scientist | Revenue Operations",
-      summary: "Salesforce workcenter, manager console, lead scoring, routing, marketing analytics, automation, University research systems, and behavioral research",
-      initial_message: "Hi, ask me about my Salesforce Workcenter, manager console, lead routing model, marketing analytics, research background, or resume highlights. What are you trying to evaluate first?",
+      summary: "Lifecycle experiments, custom MCP reporting, Salesforce workcenter, manager console, lead scoring, routing, marketing analytics, automation, University research systems, and behavioral research",
+      initial_message: "Hi, ask me about my lifecycle experiments, Salesforce systems, lead routing, marketing analytics, research, or resume. What would you like to explore?",
       chat_config: {
         subtitle: "Interactive resume chat",
         placeholder: "Ask my resume about RevOps, analytics, automation, or research",
@@ -2582,19 +2692,42 @@
       });
     }
 
-    function appendMessage(role, text) {
+    async function readApiResponse(response) {
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+      if (!response.ok || !data || typeof data !== "object" || Array.isArray(data) || data.error) {
+        const error = new Error(data?.message || data?.error || chatConfig("unavailable_message", "I could not reach my resume assistant. Please try again in a moment."));
+        error.status = response.status;
+        error.payload = data || {};
+        throw error;
+      }
+      return data;
+    }
+
+    function chatNearBottom() {
+      return chatLog.scrollHeight - chatLog.clientHeight - chatLog.scrollTop < 80;
+    }
+
+    function appendMessage(role, text, options = {}) {
+      const followBottom = role === "user" || chatNearBottom();
       const message = document.createElement("div");
       message.className = `message message-${role}`;
+      message.setAttribute("aria-atomic", "true");
+      if (options.busy) message.setAttribute("aria-busy", "true");
 
       const label = document.createElement("span");
-      label.textContent = role === "user" ? "You" : role === "error" ? "System" : "Assistant";
+      label.textContent = role === "user" ? "You" : role === "assistant" ? "Assistant" : "System";
 
       const body = document.createElement("p");
       body.textContent = text;
 
       message.append(label, body);
       chatLog.appendChild(message);
-      chatLog.scrollTop = chatLog.scrollHeight;
+      if (followBottom) chatLog.scrollTop = chatLog.scrollHeight;
       return message;
     }
 
@@ -2619,6 +2752,7 @@
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reducedMotion) {
         body.textContent = text;
+        message.setAttribute("aria-busy", "false");
         return;
       }
 
@@ -2643,9 +2777,10 @@
           const nextLength = Math.min(characters.length, Math.floor(characters.length * progress));
 
           if (nextLength !== previousLength) {
+            const followBottom = chatNearBottom();
             body.textContent = characters.slice(0, nextLength).join("");
             previousLength = nextLength;
-            chatLog.scrollTop = chatLog.scrollHeight;
+            if (followBottom) chatLog.scrollTop = chatLog.scrollHeight;
           }
 
           if (progress < 1) {
@@ -2655,7 +2790,7 @@
 
           body.textContent = text;
           body.classList.remove("is-revealing");
-          chatLog.scrollTop = chatLog.scrollHeight;
+          message.setAttribute("aria-busy", "false");
           resolve();
         }
 
@@ -2664,10 +2799,16 @@
     }
 
     function setChatBusy(isBusy) {
+      chatBusy = isBusy;
+      const busy = chatBusy || contactBusy;
       const button = chatForm.querySelector("button");
-      chatInput.disabled = isBusy;
-      button.disabled = isBusy;
-      button.textContent = isBusy ? "Sending" : "Send";
+      chatInput.disabled = busy;
+      button.disabled = busy;
+      button.textContent = busy ? "Sending" : "Send";
+      chatForm.setAttribute("aria-busy", String(busy));
+      document.querySelectorAll(".prompt-chip, .follow-up-chip, [data-project-prompt]").forEach((control) => {
+        control.disabled = busy;
+      });
     }
 
     function promptLabelFromText(prompt) {
@@ -2715,6 +2856,7 @@
     }
 
     function renderFollowUps(items) {
+      const followBottom = chatNearBottom();
       const normalized = (items || []).map(normalizePromptItem).filter(Boolean).slice(0, 3);
       if (!normalized.length) return;
 
@@ -2738,7 +2880,7 @@
       });
 
       chatLog.appendChild(row);
-      chatLog.scrollTop = chatLog.scrollHeight;
+      if (followBottom) chatLog.scrollTop = chatLog.scrollHeight;
     }
 
     function createContactField(labelText, name, options = {}) {
@@ -2758,6 +2900,7 @@
       if (options.type) field.type = options.type;
       if (options.required) field.required = true;
       if (options.autocomplete) field.autocomplete = options.autocomplete;
+      field.maxLength = options.multiline ? 1200 : 240;
 
       wrapper.append(label, field);
       return wrapper;
@@ -2814,6 +2957,7 @@
       form.append(fields, actions);
       card.append(title, intro, form);
       chatLog.scrollTop = chatLog.scrollHeight;
+      form.querySelector("input")?.focus({ preventScroll: true });
     }
 
     function renderContactHandoff(handoff) {
@@ -2830,7 +2974,7 @@
       title.textContent = "Want me to pass this along?";
 
       const intro = document.createElement("p");
-      intro.textContent = "I can send Braden a concise summary of this conversation in the background. You only need to add contact details and anything else you want him to know.";
+      intro.textContent = "I can send this conversation to my inbox with your contact details and an optional note.";
 
       const actions = document.createElement("div");
       actions.className = "contact-actions-row";
@@ -2853,6 +2997,10 @@
     }
 
     async function submitContactForm(form) {
+      if (contactBusy || chatBusy) return;
+      contactBusy = true;
+      setChatBusy(false);
+      let finalState = "ready";
       const submitButton = form.querySelector('button[type="submit"]');
       const formData = new FormData(form);
       const card = form.closest(".contact-handoff");
@@ -2871,7 +3019,7 @@
         }
       };
 
-      submitButton.disabled = true;
+      form.querySelectorAll("button").forEach((button) => { button.disabled = true; });
       submitButton.textContent = "Sending";
       setChatStatus("thinking", "Sending");
 
@@ -2881,20 +3029,20 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         }, CONTACT_TIMEOUT_MS);
-        const data = await response.json();
-        if (!response.ok || data.error) {
-          throw new Error(data.message || data.error || "Contact request failed");
-        }
+        const data = await readApiResponse(response);
 
         card?.remove();
         appendMessage("notice", data.message || "Sent. Thanks - I will see this conversation, your contact info, and your note.");
       } catch (error) {
-        appendMessage("error", error.message || "I could not send this through the site yet. Please email me directly at bradshaw.braden@gmail.com for now.");
-        submitButton.disabled = false;
+        finalState = "error";
+        appendMessage("error", error.name === "AbortError" ? "I could not confirm delivery. Please email me at bradshaw.braden@gmail.com." : error.message || "I could not send this through the site yet. Please email me directly at bradshaw.braden@gmail.com for now.");
+        form.querySelectorAll("button").forEach((button) => { button.disabled = false; });
         submitButton.textContent = "Send to Braden";
       } finally {
-        setChatStatus("ready");
-        chatInput.focus();
+        contactBusy = false;
+        setChatBusy(false);
+        setChatStatus(finalState);
+        chatInput.focus({ preventScroll: true });
       }
     }
 
@@ -2919,7 +3067,7 @@
       } catch (error) {
         // Keep the built-in fallback prompts if the backend context is unavailable.
       } finally {
-        setChatStatus("ready");
+        if (!chatBusy && !contactBusy) setChatStatus("ready");
       }
     }
 
@@ -2946,13 +3094,15 @@
     }
 
     function focusChatPanel() {
-      document.getElementById("ask-ai")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("ask-ai")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
       window.setTimeout(() => {
         chatInput.focus({ preventScroll: true });
       }, 420);
     }
 
     async function sendMessage(promptText, options = {}) {
+      if (chatBusy || contactBusy) return;
       const message = (promptText || chatInput.value).trim();
       if (!message) return;
       const projectId = options.projectId || "";
@@ -2960,12 +3110,11 @@
       removeFollowUps();
       removeContactHandoffs();
       appendMessage("user", message);
-      conversationHistory.push({ role: "user", content: message });
       chatInput.value = "";
       setChatBusy(true);
       setChatStatus("thinking");
 
-      const pending = appendMessage("assistant", chatConfig("thinking_message", "waking assistant up"));
+      const pending = appendMessage("assistant", chatConfig("thinking_message", "waking assistant up"), { busy: true });
       let finalState = "ready";
       const wakingTimer = setTimeout(() => {
         if (document.body.contains(pending)) {
@@ -2985,18 +3134,16 @@
           })
         }, CHAT_TIMEOUT_MS);
 
-        const data = await response.json();
-        if (!response.ok || data.error) {
-          const error = new Error(data.message || data.error || "Server error");
-          error.status = response.status;
-          error.payload = data;
-          throw error;
-        }
+        const data = await readApiResponse(response);
 
-        const answer = data.response || "I could not find a response for that question.";
+        if (typeof data.response !== "string" || !data.response.trim()) {
+          throw new Error("My resume assistant returned an empty response. Please try again in a moment.");
+        }
+        const answer = data.response;
         clearTimeout(wakingTimer);
         await revealMessage(pending, answer);
-        conversationHistory.push({ role: "assistant", content: answer });
+        conversationHistory.push({ role: "user", content: message }, { role: "assistant", content: answer });
+        if (conversationHistory.length > 10) conversationHistory.splice(0, conversationHistory.length - 10);
         const showedContactForm = renderContactHandoff(data.contact_handoff);
         if (!showedContactForm) {
           renderFollowUps(data.suggested_followups || siteContext.follow_up_prompts);
@@ -3004,14 +3151,14 @@
       } catch (error) {
         pending.remove();
         if (error.name === "AbortError") {
-          finalState = "waking";
-          appendMessage("notice", chatConfig("waking_message", "waking assistant up"));
+          finalState = "error";
+          appendMessage("notice", "My resume assistant took too long to respond. Please try again in a moment.");
         } else if (error.status === 429) {
           finalState = "limited";
           appendMessage("error", error.message || chatConfig("rate_limited_message", "The assistant is receiving a lot of traffic. Please wait a moment and try again."));
         } else if (error.status === 503) {
-          finalState = "waking";
-          appendMessage("notice", error.message || chatConfig("waking_message", "waking assistant up"));
+          finalState = "error";
+          appendMessage("notice", error.message || chatConfig("unavailable_message", "My resume assistant is temporarily unavailable."));
         } else {
           finalState = "error";
           appendMessage("error", error.message || chatConfig("unavailable_message", "I could not reach my resume assistant. Please try again in a moment."));
@@ -3020,7 +3167,7 @@
         clearTimeout(wakingTimer);
         setChatBusy(false);
         setChatStatus(finalState);
-        chatInput.focus();
+        chatInput.focus({ preventScroll: true });
       }
     }
 
@@ -3034,7 +3181,10 @@
       if (button) sendMessage(button.dataset.prompt || "");
 
       const cancel = event.target.closest(".contact-cancel");
-      if (cancel) cancel.closest(".contact-handoff")?.remove();
+      if (cancel) {
+        cancel.closest(".contact-handoff")?.remove();
+        chatInput.focus({ preventScroll: true });
+      }
 
       const open = event.target.closest(".contact-open");
       if (open) {
@@ -3057,8 +3207,9 @@
     });
 
     async function initChat() {
+      const welcome = appendMessage("assistant", siteContext.initial_message);
       await loadChatContext();
-      appendMessage("assistant", siteContext.initial_message);
+      if (!conversationHistory.length && !chatBusy) setMessageText(welcome, siteContext.initial_message);
     }
 
     initChat();
@@ -3074,6 +3225,10 @@
     const imageDialogClose = document.getElementById("image-dialog-close");
     let dialogClosing = false;
     let imageDialogClosing = false;
+    let projectCloseTimer;
+    let imageCloseTimer;
+    let projectTrigger;
+    let imageTrigger;
 
     function prepareZoomImages(container = document) {
       container.querySelectorAll("#work .work-media img, #work .support-work-card img, .case-study img").forEach((image) => {
@@ -3085,6 +3240,8 @@
     }
 
     function openZoomImage(image) {
+      clearTimeout(imageCloseTimer);
+      imageTrigger = image;
       const source = image.getAttribute("src");
       if (!source) return;
 
@@ -3112,7 +3269,7 @@
       imageDialogClosing = true;
       imageDialog.classList.add("is-closing");
 
-      window.setTimeout(() => {
+      imageCloseTimer = window.setTimeout(() => {
         if (!imageDialog.hasAttribute("open")) return;
 
         if (typeof imageDialog.close === "function") {
@@ -3126,12 +3283,13 @@
 
         imageDialog.classList.remove("is-closing");
         imageDialogClosing = false;
-      }, 160);
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 160);
     }
 
-    function openProject(key) {
+    function openProject(key, trigger) {
       const template = document.querySelector(`[data-project-template="${key}"]`);
       if (!template) return;
+      projectTrigger = trigger;
 
       const clone = template.cloneNode(true);
       dialogTitle.textContent = template.dataset.dialogTitle || "Case study";
@@ -3154,6 +3312,7 @@
     }
 
     function openProjectDialog() {
+      clearTimeout(projectCloseTimer);
       dialog.classList.remove("is-closing");
       dialogClosing = false;
       if (typeof dialog.showModal === "function") {
@@ -3162,6 +3321,9 @@
         dialog.setAttribute("open", "");
       }
       document.body.classList.add("modal-open");
+      dialog.scrollTop = 0;
+      dialog.querySelector(".dialog-shell").scrollTop = 0;
+      dialogClose.focus({ preventScroll: true });
     }
 
     function closeProjectDialog() {
@@ -3169,7 +3331,7 @@
       dialogClosing = true;
       dialog.classList.add("is-closing");
 
-      window.setTimeout(() => {
+      projectCloseTimer = window.setTimeout(() => {
         if (!dialog.hasAttribute("open")) return;
 
         if (typeof dialog.close === "function") {
@@ -3181,7 +3343,7 @@
 
         dialog.classList.remove("is-closing");
         dialogClosing = false;
-      }, 160);
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 160);
     }
 
     document.addEventListener("click", (event) => {
@@ -3202,7 +3364,7 @@
       const projectButton = event.target.closest("[data-project]");
       if (projectButton) {
         event.preventDefault();
-        openProject(projectButton.dataset.project);
+        openProject(projectButton.dataset.project, projectButton);
       }
     });
 
@@ -3224,6 +3386,7 @@
       }
       dialog.classList.remove("is-closing");
       dialogClosing = false;
+      if (projectTrigger?.isConnected && !imageDialog.open) projectTrigger.focus({ preventScroll: true });
     });
 
     dialog.addEventListener("cancel", (event) => {
@@ -3243,6 +3406,7 @@
       imageDialog.classList.remove("is-closing");
       imageDialogClosing = false;
       imageDialogImage.removeAttribute("src");
+      if (imageTrigger?.isConnected) imageTrigger.focus({ preventScroll: true });
     });
 
     imageDialog.addEventListener("cancel", (event) => {
