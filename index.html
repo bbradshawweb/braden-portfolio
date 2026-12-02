@@ -56,7 +56,8 @@
             "Research Automation",
             "Interview Analysis",
             "Lifecycle Experimentation",
-            "A/B Testing"
+            "A/B Testing",
+            "Model Context Protocol"
           ]
         },
         {
@@ -99,7 +100,7 @@
       scroll-behavior: smooth;
     }
 
-    section[id], #ask-ai {
+    section[id], #ask-ai, #mcp-integrations {
       scroll-margin-top: 7rem;
     }
 
@@ -911,6 +912,32 @@
     .work-media.lifecycle-preview img {
       height: auto;
       object-fit: contain;
+    }
+
+    .work-media.mcp-preview {
+      background: #edf5f4;
+      padding: 0.75rem;
+    }
+
+    .work-media.mcp-preview img {
+      height: auto;
+      object-fit: contain;
+    }
+
+    .mcp-architecture {
+      margin: 1rem auto 0;
+      max-width: 640px;
+    }
+
+    .case-study .mcp-architecture img {
+      height: auto;
+      margin: 0;
+    }
+
+    .mcp-architecture figcaption {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 0.5rem;
     }
 
     .work-media.work-media-grid {
@@ -1943,7 +1970,7 @@
             <h2>Systems that make revenue teams run better.</h2>
           </div>
           <p>
-            These deep dives focus on the operating layer behind the metrics: Salesforce tooling, lifecycle experiments, predictive models, routing logic, manager visibility, and behavioral feedback loops.
+            These deep dives show what I built behind the metrics: AI connected to business data, lifecycle experiments, Salesforce tooling, and predictive models that guide sales operations.
           </p>
         </div>
 
@@ -2063,6 +2090,31 @@
             </div>
           </article>
 
+          <article class="work-card flagship-card" id="mcp-integrations">
+            <div class="work-body">
+              <div class="tag-row">
+                <span class="tag">Flagship 05</span>
+                <span class="tag">Model Context Protocol</span>
+                <span class="tag">Data Access</span>
+              </div>
+              <h3>MCP Integrations for AI &amp; Business Data</h3>
+              <p>I set up MCP connections across Snowflake, Sigma, and Salesforce so teams could brainstorm, analyze, and monitor performance with real company data. Each setup brings its own business context and metric definitions into the AI session, with layered access.</p>
+              <div class="work-metrics">
+                <div class="work-metric"><strong>3 platforms</strong><span>Snowflake, Sigma, and Salesforce</span></div>
+                <div class="work-metric"><strong>Built-in context</strong><span>source-specific guidance and metric definitions</span></div>
+                <div class="work-metric"><strong>Layered access</strong><span>different levels of access to company data</span></div>
+              </div>
+              <div class="work-outcome">Teams can start with a business question without rebuilding context in every AI session</div>
+              <div class="card-actions">
+                <button class="card-action" type="button" data-project="mcp-integrations">Open case study &rarr;</button>
+                <button class="card-action card-action-secondary" type="button" data-project-prompt="mcp-integrations" data-prompt="How did you set up MCP integrations across Snowflake, Sigma, and Salesforce, and how did you handle business context and layered access?">Ask my resume about MCP</button>
+              </div>
+            </div>
+            <div class="work-media mcp-preview">
+              <img src="project-assets/featured-projects/mcp/context-flow.svg" alt="A data source such as Snowflake, Sigma, or Salesforce feeds the MCP setup, which brings source guidance, metric definitions, and layered access into AI sessions." width="640" height="480" loading="lazy" decoding="async">
+            </div>
+          </article>
+
           <article class="work-card">
             <div class="work-media work-media-tall">
               <img src="project-assets/featured-projects/selective/lead-throttle-public.png" alt="Preview of smart lead throttle configuration">
@@ -2167,7 +2219,7 @@
           </article>
           <article class="expertise-card">
             <h3>Analytics Engineering</h3>
-            <p>BigQuery, Snowflake, SQL, Sigma, Salesforce, Google Analytics, data joins, dashboards, and scalable reporting systems.</p>
+            <p>Model Context Protocol (MCP) integrations, metric definitions, layered data access, BigQuery, Snowflake, SQL, Sigma, Salesforce, Google Analytics, data joins, dashboards, and scalable reporting systems.</p>
           </article>
           <article class="expertise-card">
             <h3>Behavioral Research</h3>
@@ -2189,7 +2241,7 @@
             <div class="timeline-item">
               <span>2024 - Present</span>
               <h3>Lead Operations & Marketing Data Scientist, AlterMe</h3>
-              <p>Own product and marketing analytics, revenue operations systems, lead scoring, intelligent routing, KPI systems, attribution modeling, and lifecycle automation.</p>
+              <p>Own product and marketing analytics, revenue operations systems, lead scoring, intelligent routing, KPI systems, attribution modeling, and lifecycle automation. Set up MCP integrations for Snowflake, Sigma, and Salesforce so teams can work with company data, relevant metric definitions, and layered access in AI sessions.</p>
             </div>
             <div class="timeline-item">
               <span>2025 - Present</span>
@@ -2540,6 +2592,39 @@
       <div class="case-actions"><button class="button button-primary" type="button" data-project-prompt="lifecycle-experimentation" data-prompt="Walk me through your lifecycle experimentation system from Salesforce setup and variant splitting to MCP reporting and AI findings.">Ask my resume about lifecycle experiments</button></div>
     </article>
 
+    <article class="case-study" data-project-template="mcp-integrations" data-dialog-title="MCP Integrations">
+      <h2>MCP Integrations for AI &amp; Business Data</h2>
+      <p class="case-summary">I set up Model Context Protocol (MCP) connections for Snowflake, Sigma, and Salesforce. The connections bring organization-specific context, metric definitions, and access to real company data into AI work sessions so teams can start from the same business definitions.</p>
+      <div class="case-tools">
+        <span class="tag">Snowflake</span><span class="tag">Sigma</span><span class="tag">Salesforce</span><span class="tag">Metric definitions</span><span class="tag">Layered access</span>
+      </div>
+      <figure class="mcp-architecture">
+        <img src="project-assets/featured-projects/mcp/context-flow.svg" alt="A data source such as Snowflake, Sigma, or Salesforce feeds the MCP setup, which brings source guidance, metric definitions, and layered access into AI sessions." width="640" height="480" loading="lazy" decoding="async">
+        <figcaption>Illustrative architecture. The diagram shows the flow of context without using live systems or internal data.</figcaption>
+      </figure>
+      <div class="case-sections">
+        <section class="case-section">
+          <h3>Source-Specific Context</h3>
+          <p>I configured each connection with its own business context. When someone opens an AI work session, the relevant guidance is already in place rather than scattered across prompts or left for the model to infer.</p>
+        </section>
+        <section class="case-section">
+          <h3>Metric Definitions</h3>
+          <p>I included organization-specific definitions so a question about a KPI starts from how the business measures it. That matters when a familiar term can mean different things across teams or reports.</p>
+        </section>
+        <section class="case-section">
+          <h3>Layered Access</h3>
+          <p>I set up layers of access so people could work with the company data available to them. The connections account for differences in what people need to see as well as differences between data sources.</p>
+        </section>
+        <section class="case-section">
+          <h3>How Teams Use It</h3>
+          <p>Teams can brainstorm with operational context, investigate a trend against actual organizational data, or monitor performance using defined KPIs. For example: &ldquo;What changed in qualified lead conversion this week, using our definition of a qualified lead?&rdquo;</p>
+        </section>
+      </div>
+      <div class="case-actions">
+        <button class="button button-primary" type="button" data-project-prompt="mcp-integrations" data-prompt="Walk me through your MCP setup and how teams use its business context, metric definitions, and layered access for analysis or performance monitoring.">Ask my resume about MCP integrations</button>
+      </div>
+    </article>
+
     <article class="case-study" data-project-template="academic-research" data-dialog-title="Academic Research">
       <h2>Academic &amp; Behavioral Research</h2>
       <p class="case-summary">
@@ -2633,6 +2718,13 @@
         tools: ["Salesforce custom objects", "A/B testing", "custom MCP", "AI-written findings", "KPI reporting"],
         details: "Built the Salesforce experiment assets and a custom MCP that pulls predefined metrics to form daily tables and graphics. AI adds key findings and trends to watch. The system splits variants, handles test data, and notifies when results reach significance. The shared screenshots show interim results, not a proven final conversion or revenue lift."
       },
+      "mcp-integrations": {
+        title: "MCP Integrations for AI & Business Data",
+        summary: "Set up Model Context Protocol connections across Snowflake, Sigma, and Salesforce so teams can use real organizational data in AI work sessions.",
+        metrics: [],
+        tools: ["Snowflake", "Sigma", "Salesforce", "Model Context Protocol"],
+        details: "Each setup supplies source-specific business context and metric definitions to AI sessions. Layered access supports brainstorming, analysis, and performance monitoring with the data available to each user. This is a portfolio case study; the public resume assistant cannot access those company systems."
+      },
       "academic-research": {
         title: "Academic & Behavioral Research",
         summary: "Research background across biometric data, wearable devices, loneliness, social connection and diverse scales, language toxicity, network ties, and behavioral analysis, often linking combinations of these to find and explore new outcomes.",
@@ -2643,7 +2735,7 @@
     };
     let siteContext = {
       positioning: "Data Scientist | Revenue Operations",
-      summary: "Lifecycle experiments, custom MCP reporting, Salesforce workcenter, manager console, lead scoring, routing, marketing analytics, automation, University research systems, and behavioral research",
+      summary: "MCP integrations, lifecycle experiments, Salesforce workcenter, manager console, lead scoring, routing, marketing analytics, automation, University research systems, and behavioral research",
       initial_message: "Hi, ask me about my lifecycle experiments, Salesforce systems, lead routing, marketing analytics, research, or resume. What would you like to explore?",
       chat_config: {
         subtitle: "Interactive resume chat",
